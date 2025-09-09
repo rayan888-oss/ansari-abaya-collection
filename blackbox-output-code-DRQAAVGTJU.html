@@ -1,0 +1,222 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ansari Abaya collections - Modest Islamic Fashion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        /* Custom animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeInUp { animation: fadeInUp 0.8s ease-out; }
+        /* Cart slide-in */
+        .cart-open { transform: translateX(0); }
+        .cart-closed { transform: translateX(100%); }
+        /* Product hover effect */
+        .product-card:hover { box-shadow: 0 10px 30px rgba(0,0,0,0.1); transform: translateY(-5px); transition: all 0.3s; }
+    </style>
+</head>
+<body class="text-gray-800">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-gray-900">Elegant Abayas</div>
+            <nav class="flex space-x-6">
+                <a href="#home" class="hover:text-purple-600 transition">Home</a>
+                <a href="#categories" class="hover:text-purple-600 transition">Categories</a>
+                <a href="#products" class="hover:text-purple-600 transition">Products</a>
+                <button id="cart-toggle" class="bg-purple-600 text-white px-4 py-2 rounded relative">
+                    <i class="fas fa-shopping-cart"></i> Cart <span id="cart-count" class="absolute -top-1 -right-1 bg-red-500 text-white rounded-full px-2">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative bg-cover bg-center h-screen flex items-center justify-center text-white overflow-hidden">
+        <div class="absolute inset-0 bg-black opacity-50"></div>
+        <div class="relative z-10 text-center animate-fadeInUp">
+            <h1 class="text-5xl font-extrabold mb-4">Discover the Grace of Modest Fashion</h1>
+            <p class="text-xl mb-8">Elegant abayas for every occasion, crafted with dignity and elegance.</p>
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/215ce04d-e22f-4108-902c-7f8c932aa4db.png" alt="A graceful woman wearing a flowing black abaya with golden embroidery, standing in a desert oasis with palm trees and soft golden sand under afternoon sun, minimalistic Islamic architecture in the background" class="max-w-full h-auto mb-4 rounded-lg shadow-lg mx-auto" onerror="this.style.display='none';">
+            <a href="#products" class="bg-purple-600 hover:bg-purple-700 text-white px-8 py-3 rounded-full text-lg transition">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-16 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-12 animate-fadeInUp">Explore Our Categories</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="category-card bg-gradient-to-br from-gray-100 to-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
+                    <i class="fas fa-moon text-4xl text-purple-600 mb-4"></i>
+                    <h3 class="text-2xl font-semibold mb-2">Evening Abayas</h3>
+                    <p>Flowing designs with intricate patterns for special occasions.</p>
+                </div>
+                <div class="category-card bg-gradient-to-br from-gray-100 to-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
+                    <i class="fas fa-sun text-4xl text-purple-600 mb-4"></i>
+                    <h3 class="text-2xl font-semibold mb-2">Daily Wear</h3>
+                    <p>Comfortable and versatile abayas for everyday elegance.</p>
+                </div>
+                <div class="category-card bg-gradient-to-br from-gray-100 to-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
+                    <i class="fas fa-star text-4xl text-purple-600 mb-4"></i>
+                    <h3 class="text-2xl font-semibold mb-2">Premium Collection</h3>
+                    <p>Luxury materials and bespoke tailoring for the discerning.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 animate-fadeInUp">Featured Abayas</h2>
+            <div id="product-grid" class="grid md:grid-cols-4 gap-8"></div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-80 bg-white shadow-lg transform cart-closed transition-transform duration-300 z-50">
+        <div class="p-4 bg-purple-600 text-white">
+            <h3 class="text-lg font-semibold">Your Cart</h3>
+            <button id="close-cart" class="absolute top-2 right-2"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="cart-items" class="p-4 space-y-4 h-full overflow-y-auto">
+            <!-- Cart items will be populated here -->
+        </div>
+        <div class="p-4 border-t">
+            <p class="text-right text-lg font-bold">Total: PKR <span id="cart-total">0.00</span></p>
+            <button class="w-full bg-purple-600 text-white py-2 rounded mt-4 hover:bg-purple-700 transition">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4 grid md:grid-cols-3 gap-8">
+            <div>
+                <h4 class="text-lg font-semibold mb-4">About Us</h4>
+                <p>At Elegant Abayas, we offer modest fashion that combines tradition with modernity, ensuring comfort and grace in every stitch.</p>
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold mb-4">Contact</h4>
+                <p><i class="fas fa-envelope mr-2"></i> info@elegantabayas.com</p>
+                <p><i class="fas fa-phone mr-2"></i> +1 (555) 123-4567</p>
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold mb-4">Follow Us</h4>
+                <a href="#" class="text-purple-400 hover:text-purple-600 mr-4"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-purple-400 hover:text-purple-600 mr-4"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="text-purple-400 hover:text-purple-600"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+        <div class="text-center mt-8 border-t border-gray-700 pt-4">
+            <p>© 2023 Elegant Abayas. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Product data with PKR prices
+        const products = [
+            { id: 1, name: "Classic Black Abaya", price: 25000, image: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/bbb68653-2316-4c65-9254-1ebd48c38ffb.png", alt: "Elegant slim-fit black abaya with subtle silver embroidery on the sleeves, worn by a model in a studio setting with neutral lighting and a clean white background" },
+            { id: 2, name: "Embroidered Evening Abaya", price: 42000, image: "https://placehold.co/300x400", alt: "Luxurious navy blue abaya with intricate golden floral embroidery on the front and hem, draped over a silk scarf in an evening banquet hall with chandeliers" },
+            { id: 3, name: "Modest Silk Abaya", price: 56000, image: "https://placehold.co/300x400", alt: "Flowing soft pink silk abaya with delicate lace accents and a matching hijab, displayed on a mannequin at an upscale boutique with marble floors" },
+            { id: 4, name: "Hijab-Included Set", price: 36200, image: "https://placehold.co/300x400", alt: "Complete ensemble of a cream-colored abaya with a coordinating hijab and scarf, styled on a professional woman in a minimalist office setting" },
+            { id: 5, name: "Bespoke Lace Abaya", price: 50000, image: "https://placehold.co/300x400", alt: "White abaya adorned with fine lace overlays and crystal details, captured in a fairy-tale garden with roses and morning dew" },
+            { id: 6, name: "Casual Chiffon Abaya", price: 28000, image: "https://placehold.co/300x400", alt: "Light pastel green chiffon abaya with subtle tie-dye pattern, hung on a clothesline in a breezy outdoor patio surrounded by potted plants" },
+            { id: 7, name: "Luxury Velvet Abaya", price: 61500, image: "https://placehold.co/300x400", alt: "Deep burgundy velvet abaya with plush texture, modeled in a glamorous indoor setting with velvet drapes and candlelight" },
+            { id: 8, name: "Printed Cultural Abaya", price: 33500, image: "https://placehold.co/300x400", alt: "Earth-toned abaya with Arabic calligraphy print and geometric patterns, showcased in a traditional Middle Eastern market scene with spices and lanterns" }
+        ];
+
+        const cart = [];
+
+        // Render products
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = products.map(product => `
+                <div class="product-card bg-white p-4 rounded-lg shadow hover:shadow-lg transition animate-fadeInUp">
+                    <img src="${product.image}" alt="${product.alt}" class="w-full h-48 object-cover rounded mb-4" onerror="this.style.display='none';">
+                    <h3 class="text-lg font-semibold mb-2">${product.name}</h3>
+                    <p class="text-purple-600 font-bold mb-4">PKR ${product.price}</p>
+                    <button onclick="addToCart(${product.id})" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition">Add to Cart</button>
+                </div>
+            `).join('');
+        }
+
+        // Add to cart
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const item = cart.find(i => i.id === id);
+            if (item) {
+                item.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            updateCart();
+            alert(`${product.name} added to cart!`);
+        }
+
+        // Remove from cart
+        function removeFromCart(id) {
+            const index = cart.findIndex(i => i.id === id);
+            if (index > -1) cart.splice(index, 1);
+            updateCart();
+        }
+
+        // Update cart display
+        function updateCart() {
+            const itemsDiv = document.getElementById('cart-items');
+            const totalSpan = document.getElementById('cart-total');
+            const countSpan = document.getElementById('cart-count');
+            
+            itemsDiv.innerHTML = cart.map(item => `
+                <div class="flex justify-between items-center border-b pb-2">
+                    <div class="flex-1">${item.name} (x${item.quantity})</div>
+                    <div class="font-bold">PKR ${(item.price * item.quantity).toFixed(2)}</div>
+                    <button onclick="removeFromCart(${item.id})" class="text-red-500 ml-2"><i class="fas fa-trash"></i></button>
+                </div>
+            `).join('');
+            
+            const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0).toFixed(2);
+            totalSpan.textContent = total;
+            countSpan.textContent = cart.length;
+        }
+
+        // Cart toggle
+        document.getElementById('cart-toggle').addEventListener('click', () => {
+            document.getElementById('cart-sidebar').classList.toggle('cart-open');
+            document.getElementById('cart-sidebar').classList.toggle('cart-closed');
+        });
+
+        document.getElementById('close-cart').addEventListener('click', () => {
+            document.getElementById('cart-sidebar').classList.add('cart-closed');
+            document.getElementById('cart-sidebar').classList.remove('cart-open');
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Init
+        window.onload = renderProducts;
+    </script>
+</body>
+</html>
+</content>
+</create_file>  
+<attempt_completion>
+Your website for selling abayas has been created with prices now in Pakistani Rupee (PKR). Save the above code as `abaya-shop.html` and open it in a browser to view the functional e-commerce site featuring a hero section, product grid, shopping cart, and responsive design.
+</attempt_completion>
